@@ -96,7 +96,7 @@ while ($baris = $result->fetch_assoc()) {
                   <td><?=($daftarlaporan['status']) ?></td>
                   <td><?=($daftarlaporan['deskripsi']) ?></td>
                  <td>
-                    <?=($daftarlaporan['fotokerusakan']) ?>
+                  
                       <img src="../foto/<?= htmlspecialchars($daftarlaporan['fotokerusakan']); ?>" 
                       alt="Foto Kerusakan" width="100" class="img-thumbnail">
           
