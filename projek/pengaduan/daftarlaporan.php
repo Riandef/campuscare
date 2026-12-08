@@ -96,9 +96,23 @@ while ($baris = $result->fetch_assoc()) {
                   <td><?=($daftarlaporan['status']) ?></td>
                   <td><?=($daftarlaporan['deskripsi']) ?></td>
                  <td>
-                  
-                      <img src="../foto/<?= htmlspecialchars($daftarlaporan['fotokerusakan']); ?>" 
-                      alt="Foto Kerusakan" width="100" class="img-thumbnail">
+                      <td>
+                            <?php 
+                            $foto = $daftarlaporan['fotokerusakan'];
+                            $path_foto = "../foto/" . $foto;
+                            
+                            if (!empty($foto) && file_exists($path_foto)): 
+                            ?>
+                              <img src="<?= htmlspecialchars($path_foto); ?>" 
+                                  alt="Foto Kerusakan" 
+                                  class="rounded border shadow-sm"
+                                  style="width: 65px; height: 65px; object-fit: cover; cursor: pointer;"
+                                  data-bs-toggle="modal" 
+                                  data-bs-target="#modalFoto"
+                                  onclick="tampilkanFoto('<?= htmlspecialchars($path_foto); ?>', '<?= htmlspecialchars($daftarlaporan['fasilitas']); ?>')">
+                            <?php else: ?>
+                            <?php endif; ?>
+                          </td>
           
                   </td>
 
@@ -109,9 +123,27 @@ while ($baris = $result->fetch_assoc()) {
 
               </tr>
               <?php endforeach; ?>
+              <!-- Modal untuk memperbesar foto saat diklik -->
+                <div class="modal fade" id="modalFoto" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="judulModalFoto">Detail Foto Kerusakan</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body text-center bg-dark">
+                        <img id="gambarModal" src="" alt="Foto Kerusakan Besar" class="img-fluid rounded" style="max-height: 75vh;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-
-
+                <script>
+                  function tampilkanFoto(src, fasilitas) {
+                    document.getElementById('gambarModal').src = src;
+                    document.getElementById('judulModalFoto').innerText = 'Foto Kerusakan: ' + fasilitas;
+                  }
+                </script>
               </tbody>
             </table>
             <p>Total data sebanyak <?= count($data_daftarlaporan); ?> buku </p>
