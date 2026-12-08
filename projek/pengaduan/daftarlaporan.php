@@ -111,6 +111,7 @@ while ($baris = $result->fetch_assoc()) {
                                   data-bs-target="#modalFoto"
                                   onclick="tampilkanFoto('<?= htmlspecialchars($path_foto); ?>', '<?= htmlspecialchars($daftarlaporan['fasilitas']); ?>')">
                             <?php else: ?>
+                              <span class="badge bg-secondary-subtle text-secondary fw-normal">Tidak ada foto</span>
                             <?php endif; ?>
                           </td>
           
