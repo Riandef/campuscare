@@ -70,8 +70,8 @@ while ($baris = $result->fetch_assoc()) {
               <thead class="table-primary">
                 <tr>
                   <th class="ps-4">No.</th>
+                  
                   <th>Nama Pelapor</th>
-                
                   <th>Fasilitas</th>
                   <th>Lokasi</th>
                   <th>Kerusakan</th>
@@ -88,7 +88,7 @@ while ($baris = $result->fetch_assoc()) {
               ?>
               <tr>
                   <td><?=$no++; ?></td>
-
+                  <td><?=($daftarlaporan['idpengaduan'])?></td>
                   <td><?=($daftarlaporan['nama']) ?></td>
                   <td><?=($daftarlaporan['fasilitas']) ?></td>
                   <td><?=($daftarlaporan['lokasi']) ?></td>
@@ -119,7 +119,7 @@ while ($baris = $result->fetch_assoc()) {
 
                   <td><a href="ubahbuku.php?id=<?= $buku['id_buku']; ?>" class="btn btn-info">
                       Edit</a>
-                      <a href="hapusbuku.php?id=<?= $buku['id_buku']; ?>" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus buku ini?')"> Hapus </a>
+                      <a href="hapuspengaduan.php?id=<?= $daftarlaporan['idpengaduan']; ?>" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus pengaduan ini?')"> Hapus </a>
                   </td>
 
               </tr>
@@ -147,7 +147,7 @@ while ($baris = $result->fetch_assoc()) {
                 </script>
               </tbody>
             </table>
-            <p>Total data sebanyak <?= count($data_daftarlaporan); ?> buku </p>
+            <p>Total data sebanyak <?= count($data_daftarlaporan); ?> pengaduan </p>
           </div>
         </div>
       </div>
