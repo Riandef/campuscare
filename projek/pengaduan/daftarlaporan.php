@@ -88,7 +88,7 @@ while ($baris = $result->fetch_assoc()) {
               ?>
               <tr>
                   <td><?=$no++; ?></td>
-                  <td><?=($daftarlaporan['idpengaduan'])?></td>
+          
                   <td><?=($daftarlaporan['nama']) ?></td>
                   <td><?=($daftarlaporan['fasilitas']) ?></td>
                   <td><?=($daftarlaporan['lokasi']) ?></td>
@@ -117,7 +117,7 @@ while ($baris = $result->fetch_assoc()) {
           
                   </td>
 
-                  <td><a href="ubahbuku.php?id=<?= $buku['id_buku']; ?>" class="btn btn-info">
+                  <td><a href="formedit.php?id=<?= $daftarlaporan['idpengaduan']; ?>" class="btn btn-info">
                       Edit</a>
                       <a href="hapuspengaduan.php?id=<?= $daftarlaporan['idpengaduan']; ?>" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus pengaduan ini?')"> Hapus </a>
                   </td>
